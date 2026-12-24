@@ -7,4 +7,4 @@
 
 **What I do:** design, growth and operations, building an operating system for live events.
 
-[dibakarupadhyaya.com](https://dibakarupadhyaya.com) · [qalakaar.com](https://qalakaar.com) · [LinkedIn](https://www.linkedin.com/in/dibakarupadhyaya) · [dibakar@qalakaar.com](mailto:dibakar@qalakaar.com)
+[dibakarupadhyaya.com](https://dibakarupadhyaya.com) · [qalakaar.com](https://qalakaar.com) · [LinkedIn](https://www.linkedin.com/in/dibakarupadhyaya) · [dibakarupadhyaya@icloud.com](mailto:dibakarupadhyaya@icloud.com)

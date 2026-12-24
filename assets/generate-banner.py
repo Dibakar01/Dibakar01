@@ -26,8 +26,9 @@ FONT = ('ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",'
 
 # (text, baseline y, size, weight, colour key)
 RUNS = [
-    ("Dibakar Upadhyaya",       92, 46, 700, "ink"),
-    ("Artist", 132, 21, 400, "muted"),
+    ("Dibakar Upadhyaya", 78, 46, 700, "ink"),
+    ("Design, growth and operations", 124, 23, 400, "muted"),
+    ("What I am: an artist. I build technology, and music is what led me to build it here.", 158, 23, 400, "muted"),
 ]
 
 
@@ -51,7 +52,7 @@ def build(theme):
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" role="img" '
-        f'aria-label="Dibakar Upadhyaya. Artist.">',
+        f'aria-label="Dibakar Upadhyaya. Design, growth and operations. What I am: an artist. I build technology, and music is what led me to build it here.">',
         f'<rect width="{W}" height="{H}" fill="{c["ground"]}"/>',
         f'<rect width="{BAR}" height="{H}" fill="{ACCENT}"/>',
     ]

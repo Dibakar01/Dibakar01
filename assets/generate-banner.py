@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the light/dark banner pair, and the buddy mark they carry.
+"""Build the light/dark banner pair, and the standalone buddy mark.
 
 Every file here comes from this one source, so nothing can drift apart.
 Stdlib only. Run it, commit what it writes:  python3 assets/generate-banner.py
@@ -12,9 +12,7 @@ W, H = 1200, 200
 BAR = 8                          # accent rule down the left edge
 PAD_L = 56                       # text starts here
 PAD_R = 56                       # nothing may cross this far from the right
-MARK = 96                        # the buddy mark, drawn square
-GAP = 36                         # clear space between text and mark
-BOX = W - PAD_L - PAD_R - MARK - GAP   # the container every text run must fit
+BOX = W - PAD_L - PAD_R          # the container every text run must fit
 
 ACCENT = "#d92819"               # Qalakaar red, read off qalakaar.com
 
@@ -29,7 +27,7 @@ FONT = ('ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",'
 # (text, baseline y, size, weight, colour key)
 RUNS = [
     ("Dibakar Upadhyaya",       92, 46, 700, "ink"),
-    ("Chief Operating Officer, Qalakaar · artist", 132, 21, 400, "muted"),
+    ("Artist", 132, 21, 400, "muted"),
 ]
 
 
@@ -97,7 +95,7 @@ def build(theme):
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" role="img" '
-        f'aria-label="Dibakar Upadhyaya. Chief Operating Officer at Qalakaar, and an artist.">',
+        f'aria-label="Dibakar Upadhyaya. Artist.">',
         f'<rect width="{W}" height="{H}" fill="{c["ground"]}"/>',
         f'<rect width="{BAR}" height="{H}" fill="{ACCENT}"/>',
     ]
@@ -106,7 +104,6 @@ def build(theme):
             f'<text x="{PAD_L}" y="{y}" fill="{c[key]}" font-family=\'{FONT}\' '
             f'font-size="{size}" font-weight="{weight}">{esc(text)}</text>'
         )
-    out.append(buddy(W - PAD_R - MARK, (H - MARK) / 2, MARK))
     out.append("</svg>")
     return "\n".join(out) + "\n"
 
@@ -123,25 +120,16 @@ def build_buddy():
 
 def check():
     """The one runnable check. Fails loudly if anything here is broken."""
-    # 1. Every run fits its container. The container is not the canvas: the
-    #    buddy mark and the right padding are both carved out of it first.
+    # 1. Every run fits its container.
     for text, _, size, weight, _ in RUNS:
         w = width_of(text, size, weight)
         assert w <= BOX, f"{text!r} needs {w:.0f}px, container is {BOX}px"
-    # 2. Text and mark cannot collide.
-    assert PAD_L + BOX + GAP <= W - PAD_R - MARK + 1e-9, "text box overruns the mark"
-    # 3. The pair genuinely differs. A copy would silently defeat dark mode.
+    # 2. The pair genuinely differs. A copy would silently defeat dark mode.
     assert build("light") != build("dark"), "light and dark are identical"
-    # 4. Everything parses as XML.
+    # 3. Everything parses as XML.
     for theme in THEMES:
         xml.dom.minidom.parseString(build(theme))
     xml.dom.minidom.parseString(build_buddy())
-    # 5. The banner and the standalone file carry the same mark, not two
-    #    drawings that can drift. Compare the shapes with the placement
-    #    transform stripped off.
-    shapes = lambda g: g[g.index('>') + 1:]
-    assert shapes(buddy(0, 0, 64)) == shapes(buddy(9, 9, 40)), \
-        "mark geometry differs by placement"
 
 
 if __name__ == "__main__":
